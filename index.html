@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitung Mundur UKK RPL SMK RUS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-yellow-300 via-orange-400 to-orange-600 font-sans flex flex-col items-center py-12 px-4 sm:px-6 selection:bg-orange-800 selection:text-white">
+
+  <!-- Header -->
+  <div class="text-center mb-10 mt-4 sm:mt-10">
+    <div class="inline-flex items-center justify-center p-4 bg-white/20 backdrop-blur-md rounded-full mb-4 shadow-lg border border-white/30 text-white">
+      <!-- Calendar Icon SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-md">
+        <path d="M8 2v4"></path>
+        <path d="M16 2v4"></path>
+        <rect width="18" height="18" x="3" y="4" rx="2"></rect>
+        <path d="M3 10h18"></path>
+      </svg>
+    </div>
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-3 drop-shadow-lg">
+      Hitung Mundur
+    </h1>
+    <p class="text-orange-50 text-base sm:text-lg font-medium drop-shadow-md max-w-sm mx-auto">
+      Persiapkan dirimu untuk menghadapi Uji Kompetensi Keahlian!
+    </p>
+  </div>
+
+  <!-- Main Content Card (Glassmorphism) -->
+  <div class="w-full max-w-lg bg-white/20 backdrop-blur-xl rounded-3xl p-6 sm:p-10 border border-white/30 shadow-2xl relative overflow-hidden">
+    <!-- Dekorasi Cahaya Halus -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none rounded-3xl">
+      <div class="absolute -top-24 -left-24 w-48 h-48 bg-white/30 blur-3xl rounded-full"></div>
+      <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-orange-300/40 blur-3xl rounded-full"></div>
+  </div>
+
+  <div class="relative z-10 flex flex-col items-center w-full">
+    <!-- Tampilan Hitung Mundur -->
+    <div class="w-full text-center mt-6">
+      <h2 id="eventNameDisplay" class="text-3xl sm:text-4xl font-extrabold text-white mb-8 truncate px-2 drop-shadow-md tracking-wider">
+        UKK RPL SMK RUS
+      </h2>
+
+      <!-- Pesan Waktu Habis -->
+      <div id="expiredMessage" class="hidden bg-white/90 backdrop-blur-md border-2 border-orange-400 rounded-2xl p-8 text-orange-600 font-extrabold text-2xl animate-bounce shadow-xl flex-col items-center justify-center gap-3">
+          <!-- Party Popper Icon SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 text-orange-500">
+            <path d="M5.8 11.3 2 22l10.7-3.79"></path><path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12v0c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11v0c-.11.7-.72 1.22-1.43 1.22H17"></path><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98v0C9.52 4.9 9 5.52 9 6.23V7"></path><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+          </svg>
+          Waktunya Telah Tiba!
+        </div>
+
+        <!-- Grid Hitung Mundur -->
+        <div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4">
+          <!-- HARI -->
+          <div class="flex flex-col items-center bg-white/30 backdrop-blur-sm border border-white/50 rounded-2xl py-4 sm:py-6 px-1 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden group transition-transform hover:scale-105">
+            <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent"></div>
+            <span id="daysDisplay" class="text-3xl sm:text-4xl font-black text-orange-950 mb-1 sm:mb-2 drop-shadow-sm relative z-10">00</span>
+            <span class="text-[9px] sm:text-xs font-extrabold text-orange-900 tracking-widest relative z-10">HARI</span>
+          </div>
+          <!-- JAM -->
+          <div class="flex flex-col items-center bg-white/30 backdrop-blur-sm border border-white/50 rounded-2xl py-4 sm:py-6 px-1 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden group transition-transform hover:scale-105">
+            <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent"></div>
+            <span id="hoursDisplay" class="text-3xl sm:text-4xl font-black text-orange-950 mb-1 sm:mb-2 drop-shadow-sm relative z-10">00</span>
+            <span class="text-[9px] sm:text-xs font-extrabold text-orange-900 tracking-widest relative z-10">JAM</span>
+          </div>
+          <!-- MENIT -->
+          <div class="flex flex-col items-center bg-white/30 backdrop-blur-sm border border-white/50 rounded-2xl py-4 sm:py-6 px-1 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden group transition-transform hover:scale-105">
+            <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent"></div>
+            <span id="minutesDisplay" class="text-3xl sm:text-4xl font-black text-orange-950 mb-1 sm:mb-2 drop-shadow-sm relative z-10">00</span>
+            <span class="text-[9px] sm:text-xs font-extrabold text-orange-900 tracking-widest relative z-10">MENIT</span>
+          </div>
+          <!-- DETIK -->
+          <div class="flex flex-col items-center bg-white/30 backdrop-blur-sm border border-white/50 rounded-2xl py-4 sm:py-6 px-1 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] relative overflow-hidden group transition-transform hover:scale-105">
+            <div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/40 to-transparent"></div>
+            <span id="secondsDisplay" class="text-3xl sm:text-4xl font-black text-orange-950 mb-1 sm:mb-2 drop-shadow-sm relative z-10">00</span>
+        <span class="text-[9px] sm:text-xs font-extrabold text-orange-900 tracking-widest relative z-10">DETIK</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Deklarasi Elemen DOM
+  const expiredMessage = document.getElementById('expiredMessage');
+  const countdownGrid = document.getElementById('countdownGrid');
+  
+  const daysDisplay = document.getElementById('daysDisplay');
+  const hoursDisplay = document.getElementById('hoursDisplay');
+  const minutesDisplay = document.getElementById('minutesDisplay');
+  const secondsDisplay = document.getElementById('secondsDisplay');
+
+  let countdownInterval;
+
+  // Tentukan tanggal UKK RPL SMK RUS di sini 
+  // Format: (YYYY-MM-DDTHH:MM:SS) - Contoh: 22 Februari 2027 Jam 08:00
+  const ukkDate = new Date('2026-05-11T07:00:00').getTime();
+
+  // Logika utama menghitung mundur
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const difference = ukkDate - now;
+
+    if (difference <= 0) {
+      // Waktu habis
+      clearInterval(countdownInterval);
+      
+      expiredMessage.classList.remove('hidden');
+      expiredMessage.classList.add('flex'); // Pakai flex untuk alignment icon + text
+      countdownGrid.classList.add('hidden');
+      
+      daysDisplay.textContent = '00';
+      hoursDisplay.textContent = '00';
+      minutesDisplay.textContent = '00';
+      secondsDisplay.textContent = '00';
+    } else {
+      // Masih ada waktu
+      expiredMessage.classList.add('hidden');
+      expiredMessage.classList.remove('flex');
+      countdownGrid.classList.remove('hidden');
+
+      const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+      // Update teks pada elemen HTML
+      daysDisplay.textContent = d.toString().padStart(2, '0');
+      hoursDisplay.textContent = h.toString().padStart(2, '0');
+      minutesDisplay.textContent = m.toString().padStart(2, '0');
+      secondsDisplay.textContent = s.toString().padStart(2, '0');
+    }
+  }
+
+  // Fungsi untuk memulai interval timer
+  function startCountdown() {
+    clearInterval(countdownInterval);
+    updateCountdown(); // Jalankan sekali agar tidak ada delay 1 detik saat render pertama
+    countdownInterval = setInterval(updateCountdown, 1000);
+  }
+
+  // Inisialisasi awal saat halaman dimuat
+  startCountdown();
+});
+</script>
+</body>
+</html>
